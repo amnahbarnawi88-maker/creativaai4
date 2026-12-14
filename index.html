@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noai, noimageai">
+<title>مدخل إلى عالم البيانات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0D1726;--navy2:#14223A;--gold:#F2C811;--gold2:#fff6cc;--orange:#FF8A1F;--bg:#f4f6fa;--panel:#fff;--ink:#0D1726;--mute:#526077;--line:#dfe4ec;--ok:#1f7a4d;--r:16px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "IBM Plex Sans Arabic","IBM Plex Sans",Tahoma,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html[lang=en] body{font-family:"IBM Plex Sans",Arial,sans-serif;line-height:1.65}
+h1,h2,h3{font-family:Tajawal,"IBM Plex Sans",sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{font-family:"IBM Plex Sans",sans-serif;font-weight:700}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.top{background:var(--navy);color:#eef1f6;padding:12px max(4vw,16px);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;border-bottom:4px solid var(--gold)}
+.crest{width:40px;height:40px;flex:none}
+.top b{display:block;font:800 17px Tajawal,"IBM Plex Sans",sans-serif}
+.top small{color:#a9b4c6;font-size:13px}
+.prog{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#c7d0de}
+.bar{width:110px;height:8px;border-radius:9px;background:#24344f;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--orange));border-radius:9px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.home-btn{white-space:nowrap;background:transparent;border:1px solid #3a4c6b;border-radius:999px;padding:7px 14px;min-height:40px;font-size:14px;color:#eef1f6}
+.lang{text-decoration:none;display:inline-flex;align-items:center}
+.home-btn:hover{background:var(--navy2)}
+.steps{position:sticky;top:68px;z-index:15;background:rgba(244,246,250,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;padding:10px max(4vw,16px);scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;min-height:40px;font-size:14px;transition:background .2s,transform .2s}
+.steps button:hover{transform:translateY(-2px)}
+.steps button b{font-family:Tajawal,"IBM Plex Sans",sans-serif;color:#9a7800}
+.steps button.done{border-color:#bfe3cf}
+.steps button.done::after{content:"✓";color:var(--ok);font-weight:800}
+.steps button[aria-current=step]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.steps button[aria-current=step] b{color:var(--gold)}
+.wrap{max-width:1060px;margin:0 auto;padding:clamp(18px,3.5vw,40px) max(4vw,16px)}
+.enter{animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.eyebrow{display:inline-block;background:var(--gold2);color:#6b5400;border:1px solid #f0dc7a;border-radius:6px;padding:3px 12px;font-size:14px;font-weight:600}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:14px 0}
+.hero p{color:var(--mute);margin:0 0 12px;max-width:56ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pic{position:relative;border:0;padding:0;background:var(--navy);border-radius:22px;overflow:hidden;aspect-ratio:5/4;width:100%;box-shadow:0 22px 44px -20px rgba(13,23,38,.6);transition:transform .3s}
+.pic:hover{transform:translateY(-4px) rotate(-.4deg)}
+.pic svg{display:block;width:100%;height:100%}
+.pic .lv{transform-box:fill-box;transform-origin:center bottom;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.pic .lv:nth-of-type(2){animation-delay:.15s}.pic .lv:nth-of-type(3){animation-delay:.3s}.pic .lv:nth-of-type(4){animation-delay:.45s}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+.pic .dot{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.pic .hint{position:absolute;inset-inline:16px;bottom:16px;background:var(--gold);color:var(--navy);border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(242,200,17,.25)}}
+.outcomes{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease,margin .45s;margin-top:0}
+.outcomes.open{grid-template-rows:1fr;margin-top:22px}
+.outcomes>div{overflow:hidden}
+.outcomes .in{background:var(--panel);border:1px solid var(--line);border-inline-start:6px solid var(--gold);border-radius:var(--r);padding:20px 24px}
+.outcomes h3{font-size:21px;margin-bottom:10px}
+.outcomes ul{margin:0;padding-inline-start:22px}.outcomes li{margin-bottom:6px}
+.sec-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:38px 0 16px;flex-wrap:wrap}
+.sec-title h2{font-size:clamp(24px,3vw,32px)}
+.sec-title span{color:var(--mute);font-size:15px}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.path li{animation:enter .5s cubic-bezier(.2,.8,.2,1) both}
+.path li button{width:100%;height:100%;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-align:start;min-height:78px;transition:border-color .2s,box-shadow .25s,transform .25s}
+.path li button:hover{border-color:var(--gold);box-shadow:0 14px 28px -18px rgba(13,23,38,.7);transform:translateY(-3px)}
+.path .n{width:52px;height:52px;border-radius:14px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font:800 17px Tajawal,"IBM Plex Sans",sans-serif}
+.path .t{font-weight:700;font-size:16px;display:block}
+.path .s{color:var(--mute);font-size:13px;display:block;line-height:1.4}
+.path .go{width:36px;height:36px;border-radius:50%;background:var(--gold2);display:grid;place-items:center;font-weight:800;transition:transform .25s}
+.path li button:hover .go{transform:translateX(var(--nudge))}
+.path li.done .go{background:#dff3e8;color:var(--ok)}
+.path li.quiz{grid-column:1/-1}
+.path li.quiz .n{background:var(--gold);color:var(--navy)}
+.lhead{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.lhead .n{font:800 clamp(36px,6vw,54px) Tajawal,"IBM Plex Sans",sans-serif;color:#b08a00;line-height:1}
+.lhead h2{font-size:clamp(24px,4vw,36px)}
+.en{color:var(--mute);margin:2px 0 18px}
+.video{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--navy);box-shadow:0 18px 40px -22px rgba(13,23,38,.7)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sh-top{position:absolute;top:0;left:0;right:0;height:60px;z-index:2}
+.sh-logo{position:absolute;bottom:0;right:44px;width:90px;height:46px;z-index:2}
+.endov{position:absolute;inset:0;z-index:3;background:rgba(13,23,38,.94);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;animation:enter .35s both}
+.endov.on{display:flex}.endov p{margin:0;font:800 22px Tajawal,"IBM Plex Sans",sans-serif}.endov .btn{color:var(--navy)}.endov div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vcap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:8px 2px 0}
+.vlink{color:var(--mute);font-size:13px}
+.alts{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.alts button,.tabs button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;min-height:40px;transition:background .2s,color .2s}
+.alts button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:24px 0 14px;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+.panel{animation:enter .35s cubic-bezier(.2,.8,.2,1) both}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.card.full{grid-column:1/-1}
+.card h3{font-size:18px;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.card h3 i{width:30px;height:30px;border-radius:8px;background:var(--gold2);display:grid;place-items:center;font-style:normal;font-size:15px;flex:none}
+.card.warn h3 i{background:#ffe6cf}
+.card p{margin:0 0 8px}.card ul,.card ol{margin:0;padding-inline-start:22px}.card li{margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:8px;background:var(--bg);transition:background .2s}
+details[open]{background:#fffbe8}
+summary{cursor:pointer;font-weight:600}
+.ans{color:#7a5f00;font-weight:600;margin:6px 0 0}
+.src a{color:#7a5f00;overflow-wrap:anywhere}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{min-height:50px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 20px -14px rgba(13,23,38,.6)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opts button{text-align:start;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;transition:background .2s,transform .15s}
+.opts button:hover:not(:disabled){transform:translateX(var(--nudge))}
+.opts button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts button.no{background:var(--orange);color:var(--navy);border-color:var(--orange)}
+.score{font:800 21px Tajawal,"IBM Plex Sans",sans-serif;margin:14px 0}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:max-content;max-width:90%;background:var(--navy);color:#fff;border-radius:999px;padding:10px 18px;font-size:15px;opacity:0;transform:translateY(20px);transition:.35s;pointer-events:none;z-index:30}
+.toast.show{opacity:1;transform:none}
+.note{color:var(--mute);font-size:13px;text-align:center;padding:10px 16px 28px}
+.kbd{color:var(--mute);font-size:13px;text-align:center;margin-top:10px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.grid,.path{grid-template-columns:minmax(0,1fr)}.prog .bar{width:70px}.top small{display:none}}
+@media(max-width:600px){.hb-t{display:none}.prog .bar{display:none}.top{gap:8px}.home-btn{padding:7px 12px}table{font-size:13px}thead{display:none}tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}td{padding:1px 0!important}td{border:0;padding:2px 0}td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html[dir=rtl]{--nudge:-4px}html[dir=ltr]{--nudge:4px}
+</style>
+</head>
+<body>
+<div class="top">
+ <svg class="crest" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="12" fill="#14223A" stroke="#F2C811" stroke-width="2"/><rect x="11" y="28" width="6" height="10" rx="1.5" fill="#F2C811"/><rect x="21" y="20" width="6" height="18" rx="1.5" fill="#F2C811"/><rect x="31" y="12" width="6" height="26" rx="1.5" fill="#FF8A1F"/></svg>
+ <div><b id="brand"></b><small id="brandsub"></small></div>
+ <div class="prog"><span id="progTxt"></span><span class="bar"><i id="progBar"></i></span></div>
+ <a class="home-btn lang" id="langBtn" href="en.html">English</a>
+ <button class="home-btn" id="homeBtn"></button>
+</div>
+<nav class="steps" id="steps" aria-label="lessons"></nav>
+<div class="wrap" id="view"></div>
+<p class="note" id="note"></p>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const D={"ui": {"brand": "موسوعة عالم تحليل البيانات", "brandsub": "الوحدة 01 · تيك توك: @creativaai4", "home": "الرئيسية", "note": "المثال المستخدم في الدروس (بقالة الحي) مثال تعليمي مفترض. الفيديوهات لأصحابها على YouTube، واخترناها لأنها تشرح الدرس.", "unitTag": "الوحدة 01 · تأسيس معرفي", "h1": "مدخل إلى عالم البيانات", "intro": ["لكل شخص يرغب في تعلم تحليل البيانات: هذه نقطة البداية. لا تحتاج خبرة سابقة، ولا برنامجا خاصا، فقط فضولك.", "في ثمانية دروس قصيرة ستفهم ما البيانات، وكيف تصبح معلومات ومعرفة، ومن أين تأتي، وكيف تتحول إلى قرار له قيمة."], "start": "ابدأ الدرس الأول", "picAlt": "هرم البيانات والمعلومات والمعرفة والحكمة", "picHint": "اضغط على الصورة لمعرفة مخرجات الوحدة", "lv": ["البيانات", "المعلومات", "المعرفة", "الحكمة"], "outTitle": "بعد إتمام هذه الوحدة ستستطيع:", "outcomes": ["التمييز بين البيانات والمعلومات والمعرفة والحكمة، وشرح العلاقة بينها.", "تصنيف البيانات إلى مهيكلة وشبه مهيكلة وغير مهيكلة، بأمثلة من حياتك.", "التفريق بين مصادر البيانات الأولية والثانوية.", "شرح مراحل تحول البيانات من أرقام خام إلى قرار له أثر.", "توضيح أهمية البيانات في العصر الرقمي، وأمثلة على استخدامها اليومي."], "lessonsTitle": "دروس الوحدة", "lessonsSub": "من 1.1 إلى 1.8، ثم تقييم الوحدة", "arrow": "←", "quizTitle": "تقييم الوحدة", "quizSub": "8 أسئلة وحالة عملية، ومستوى الإتقان 80%", "lesson": "الدرس", "prev": "→ الدرس السابق", "next": "الدرس التالي ←", "vNote": "الفيديو يعمل داخل الصفحة", "mainVid": "الفيديو الأساسي", "altVid": "فيديو بديل", "def": "التعريف", "simple": "الشرح المبسط", "why": "لماذا نحتاجه؟", "how": "كيف يعمل؟", "life": "مثال من الحياة اليومية", "biz": "مثال من بيئة الأعمال", "ex": "تمرين", "err": "أخطاء شائعة", "qs": "أسئلة تقييم", "src": "مصادر للتوسع", "rel": "المفاهيم المرتبطة", "quizIntro": "اختر إجابة لكل سؤال، وستظهر نتيجتك بعد آخر سؤال. يمكنك إعادة الاختبار في أي وقت.", "open": "أسئلة تفسير وتحليل", "model": "الإجابة النموذجية", "retry": "إعادة الاختبار", "scoreFn": "نتيجتك: {s} من {n} ({p}%)", "pass": "أحسنت، أنت جاهز للوحدة التالية", "fail": "راجع الدروس وأعد المحاولة للوصول إلى 80%"}, "lessons": [{"id": "l1", "n": "1.1", "t": "ما البيانات؟", "en": "Data", "def": "البيانات حقائق أو قيم خام تمثل ملاحظات أو قياسات عن أشياء أو أحداث، وتسجل على شكل أرقام أو نصوص أو رموز أو صور أو أصوات، قبل أن تنظم أو تفسر في سياق محدد.", "simple": "البيانات هي المادة الخام، مثل الطحين قبل أن يصبح خبزا. الرقم 25 وحده بيانات، لا نعرف هل هو عمر أو سعر أو درجة حرارة. يصبح له معنى عندما نعرف سياقه.", "why": "كل تحليل يبدأ من البيانات. إذا فهمت ما البيانات وحدودها، فهمت لماذا نحتاج تنظيفها وترتيبها قبل تحليلها.", "how": "<ol><li>يحدث شيء في الواقع: عميل اشترى، أو حساس سجل حرارة، أو موظف حضر.</li><li>يسجل الحدث كقيمة: رقم أو تاريخ أو اسم.</li><li>تتجمع القيم وتحفظ في جدول أو ملف أو قاعدة بيانات.</li><li>تبقى بدون معنى واضح حتى نعالجها ونضعها في سياق.</li></ol>", "life": "ساعة ذكية تسجل عدد خطواتك كل دقيقة: 0، 12، 85، 0، 140. أرقام خام لا تقول شيئا وحدها.", "biz": "نظام الكاشير في بقالة الحي يسجل كل عملية بيع: رقم الفاتورة، والتاريخ، والوقت، والمنتج، والكمية، والسعر. كل سطر منها بيانات خام.", "v": ["Data & Information · سلسلة سين جيم الإحصائية", "908eX_UHbzc"], "alt": ["الفرق بين البيانات والمعلومات", "H-wK6a1RmFE"], "ex": "اكتب 5 أمثلة على بيانات تنتجها خلال يوم واحد، مثل وقت دخولك لتطبيق أو مبلغ دفعته في محل. لكل مثال حدد: رقم، أو نص، أو تاريخ، أو صورة؟", "err": ["الاعتقاد أن البيانات أرقام فقط، والنصوص والصور والأصوات بيانات أيضا.", "الاعتقاد أن كثرة البيانات تعني فائدة أكثر، والبيانات بدون تنظيم وسياق لا تفيد.", "استخدام كلمتي بيانات ومعلومات كأنهما شيء واحد."], "qs": [["أي مما يلي يعد بيانات خام؟ (أ) مبيعات يناير ارتفعت (ب) 4500 (ج) ننصح بزيادة المخزون", "(ب) 4500، لأنه قيمة بدون سياق."], ["لماذا لا نستطيع فهم الرقم 25 وحده؟", "لأنه بدون سياق: لا نعرف وحدته ولا ما يقيسه ولا زمانه."]], "src": [["IBM: What is Data?", "https://www.ibm.com/think/topics/data"]], "rel": "سابق: لا يوجد، هذا أول درس. لاحق: 1.2 المعلومات، و1.4 أنواع البيانات، والوحدة 05 فهم البيانات وهيكلتها."}, {"id": "l2", "n": "1.2", "t": "ما المعلومات؟", "en": "Information", "def": "المعلومات بيانات تمت معالجتها وتنظيمها ووضعها في سياق، بحيث تصبح ذات معنى ويمكن الاستفادة منها في الإجابة عن سؤال أو دعم قرار.", "simple": "إذا كانت البيانات طحينا، فالمعلومات هي الخبز. الرقم 25 بيانات، أما \"درجة الحرارة في الرياض اليوم 25 درجة\" فهي معلومة، لأنها أصبحت تقول لنا شيئا مفهوما.", "why": "هدف المحلل ليس جمع البيانات، بل استخراج معلومات يفهمها صاحب القرار ويستخدمها.", "how": "<p>تتحول البيانات إلى معلومات عبر عمليات مثل:</p><ul><li><b>التنظيم:</b> ترتيب القيم في جدول بعناوين واضحة.</li><li><b>التصنيف:</b> تجميع القيم المتشابهة حسب المنتج أو الشهر أو المدينة.</li><li><b>الحساب:</b> جمع أو متوسط أو نسبة.</li><li><b>إضافة السياق:</b> ربط القيمة بوحدتها وزمانها ومكانها.</li></ul>", "life": "بيانات الساعة الذكية بعد جمعها في نهاية اليوم تصبح معلومة: مشيت اليوم 6,200 خطوة، أقل من أمس.", "biz": "سطور الفواتير في بقالة الحي بعد تجميعها حسب المنتج تعطي معلومة: أكثر منتج مبيعا هذا الأسبوع هو الماء.", "v": ["المستوى الثاني في هرم المعرفة: المعلومات · د. محمود المنصوري", "fXuWpGJSeyc"], "ex": "لديك مصروفاتك الأسبوعية: 30، 15، 120، 30، 45، 15، 30. حولها إلى معلومتين مفيدتين، مثل إجمالي الصرف، أو أكثر مبلغ تكرر.", "err": ["الاعتقاد أن أي جدول منظم هو معلومات. الجدول المنظم بدون سؤال أو سياق يبقى بيانات مرتبة.", "نسيان الوحدة والزمن: \"المبيعات 4500\" ناقصة، والصحيح \"المبيعات 4500 ريال في يناير\"."], "qs": [["حول البيان \"40\" إلى معلومة بإضافة سياق مناسب.", "مثال: حضر 40 موظفا اجتماع الأحد الماضي."], ["أي عملية تحول البيانات إلى معلومات؟ (أ) حذف الجدول (ب) حساب متوسط المبيعات الشهرية (ج) نسخ الملف", "(ب) حساب متوسط المبيعات الشهرية."]], "src": [["ISKO Encyclopedia: The DIKW Hierarchy", "https://isko.org/cyclo/dikw"]], "rel": "سابق: 1.1 البيانات. لاحق: 1.3 الفرق بين البيانات والمعلومات والمعرفة، والوحدة 07 المؤشرات واتخاذ القرار."}, {"id": "l3", "n": "1.3", "t": "الفرق بين البيانات والمعلومات والمعرفة", "en": "DIKW Pyramid", "def": "هرم DIKW نموذج يستخدم في علم المعلومات وإدارة المعرفة لتوضيح العلاقة بين أربعة مستويات: البيانات، والمعلومات، والمعرفة، والحكمة. يرسم عادة هرما قاعدته البيانات وقمته الحكمة، ويرتبط بمقال Russell Ackoff بعنوان From Data to Wisdom عام 1989.", "tpos": "def", "table": [["المستوى", "المعنى", "السؤال الذي يجيب عنه"], ["البيانات", "قيم خام بدون سياق", "لا يجيب عن سؤال وحده"], ["المعلومات", "بيانات منظمة في سياق", "ماذا؟ متى؟ أين؟ كم؟"], ["المعرفة", "فهم الأنماط والعلاقات من المعلومات والخبرة", "كيف؟ لماذا؟"], ["الحكمة", "استخدام المعرفة لاختيار القرار الأنسب", "ماذا ينبغي أن نفعل؟"]], "simple": "البيانات: 38، 41، 44. المعلومات: درجة الحرارة في الرياض كانت 38 ثم 41 ثم 44 خلال ثلاثة أيام. المعرفة: الحرارة ترتفع، وفي الصيف يزيد استهلاك الماء. الحكمة: نزيد مخزون الماء في البقالة قبل نهاية الأسبوع.", "why": "يوضح مكان محلل البيانات: ينقل المؤسسة من البيانات إلى المعلومات والمعرفة، ويساعد صاحب القرار على الوصول إلى الحكمة.", "how": "<ul><li>البيانات + سياق = معلومات</li><li>المعلومات + تحليل الأنماط والخبرة = معرفة</li><li>المعرفة + تقدير وحكم = قرار حكيم</li></ul><p>كلما صعدنا في الهرم تقل الكمية وتزيد القيمة.</p>", "life": "تطبيق الخرائط: مواقع السيارات (بيانات) ← الطريق مزدحم الآن (معلومة) ← هذا الطريق يزدحم كل يوم الساعة 7 صباحا (معرفة) ← أخرج مبكرا أو أختار طريقا آخر (حكمة).", "biz": "بقالة الحي: سطور فواتير بيع الماء (بيانات) ← مبيعات الماء ارتفعت هذا الأسبوع (معلومة) ← ترتفع مع الحرارة وفي نهاية الأسبوع (معرفة) ← نطلب كمية أكبر من المورد يوم الأربعاء (حكمة).", "v": ["الفرق بين البيانات والمعلومات والمعرفة والحكمة · Code Craft", "9hutaxbZDtE"], "alt": ["الفرق بين Data و Information و Knowledge و Wisdom", "hz3sqJMyllg"], "ex": "اختر موقفا من عملك أو حياتك، واكتب له المستويات الأربعة مثل مثال تطبيق الخرائط.", "err": ["الاعتقاد أن الهرم قانون علمي ثابت. هو نموذج توضيحي له انتقادات وصيغ مختلفة، وبعض الصيغ تضيف مستوى \"الفهم\" بين المعرفة والحكمة.", "الخلط بين المعلومة والمعرفة: المعلومة تصف ما حدث، والمعرفة تفسر لماذا وكيف.", "الاعتقاد أن البرامج تصل إلى الحكمة وحدها. الحكمة تحتاج تقدير الإنسان وفهمه للسياق."], "qs": [["رتب من الأدنى للأعلى: معرفة، بيانات، حكمة، معلومات", "بيانات، معلومات، معرفة، حكمة."], ["\"العملاء يزيد شراؤهم للتمر قبل رمضان كل سنة\": معلومة أم معرفة؟", "معرفة، لأنها نمط متكرر يفسر سلوكا، وليست وصفا لحدث واحد."]], "src": [["Frické (2019) The Knowledge Pyramid: the DIKW Hierarchy", "https://isko.org/cyclo/dikw"], ["Ackoff, R. L. (1989). From data to wisdom. Journal of Applied Systems Analysis, 16, 3–9", ""], ["Rowley, J. (2007). The wisdom hierarchy. Journal of Information Science, 33(2), 163–180", ""]], "rel": "سابق: 1.1 و 1.2. لاحق: 1.6 كيف تتحول البيانات إلى قيمة، والوحدة 04 أنواع التحليل."}, {"id": "l4", "n": "1.4", "t": "أنواع البيانات في حياتنا", "en": "Structured · Semi-structured · Unstructured", "def": "<b>المهيكلة:</b> لها نموذج محدد مسبقا وتنتظم في صفوف وأعمدة، مثل الجداول وقواعد البيانات العلائقية.<br><b>شبه المهيكلة:</b> ليس لها جدول ثابت، لكن فيها علامات أو مفاتيح تنظمها، مثل JSON و XML.<br><b>غير المهيكلة:</b> ليس لها نموذج أو شكل محدد مسبقا، مثل النصوص الحرة والصور والصوت والفيديو.", "simple": "المهيكلة مثل جدول Excel مرتب، كل عمود له عنوان. شبه المهيكلة مثل رسالة فيها \"الاسم: ... ، الجوال: ...\" منظمة لكنها ليست جدولا. غير المهيكلة مثل رسالة صوتية أو صورة فاتورة.", "why": "نوع البيانات يحدد الأداة والطريقة. المهيكلة نحللها مباشرة في Excel أو Power BI، وغير المهيكلة تحتاج معالجة قبل التحليل.", "how": "<ol><li>هل لها شكل ثابت معروف مسبقا؟ نعم ← مهيكلة.</li><li>إذا لا، هل فيها علامات أو مفاتيح تنظمها؟ نعم ← شبه مهيكلة. لا ← غير مهيكلة.</li></ol>", "table": [["المثال", "النوع"], ["كشف حسابك البنكي", "مهيكلة"], ["بيانات الطقس التي تصل لتطبيق الجوال من الإنترنت", "شبه مهيكلة"], ["صورك في الجوال", "غير مهيكلة"], ["تقييمك المكتوب لمطعم", "غير مهيكلة"]], "life": "جوالك وحده فيه الأنواع الثلاثة: جهات الاتصال مهيكلة، والصور والرسائل الصوتية غير مهيكلة.", "biz": "بقالة الحي: جدول المبيعات في الكاشير مهيكل. طلبات التوصيل من تطبيق خارجي بصيغة JSON شبه مهيكلة. تعليقات العملاء وصور الرفوف غير مهيكلة.", "v": ["أنواع البيانات الثلاثة: Structured vs Semi-Structured vs Unstructured · ESHRA7", "3_q9v4yIaUE"], "ex": "صنف 10 أشياء في جوالك (جهات الاتصال، الصور، الرسائل، سجل المكالمات، الملاحظات...) حسب الأنواع الثلاثة.", "err": ["الاعتقاد أن البيانات غير المهيكلة بلا قيمة. فيها قيمة كبيرة لكنها تحتاج معالجة أكثر.", "الاعتقاد أن أي ملف Excel بيانات مهيكلة. الملف المليء بالخلايا المدمجة والملاحظات الحرة أقرب لغير المهيكل."], "qs": [["ملف JSON من تطبيق توصيل يعد: (أ) مهيكلا (ب) شبه مهيكل (ج) غير مهيكل", "(ب) شبه مهيكل."], ["لماذا تحليل التسجيلات الصوتية أصعب من تحليل جدول المبيعات؟", "لأنها غير مهيكلة، وتحتاج تحويلا لنص أو قيم قبل التحليل."]], "src": [["IBM: Structured vs. Unstructured Data", "https://www.ibm.com/think/topics/structured-vs-unstructured-data"], ["IBM: What Is Unstructured Data?", "https://www.ibm.com/think/topics/unstructured-data"]], "rel": "سابق: 1.1 البيانات. لاحق: الوحدة 05 (البنية، والبيانات النوعية والكمية)، والوحدة 08 الأدوات."}, {"id": "l5", "n": "1.5", "t": "مصادر البيانات", "en": "Primary & Secondary Data", "def": "<b>البيانات الأولية:</b> يجمعها الباحث أو المؤسسة بنفسها لأول مرة لغرض محدد، مثل الاستبيانات والمقابلات والملاحظة.<br><b>البيانات الثانوية:</b> موجودة مسبقا وجمعها طرف آخر لغرض مختلف، مثل التقارير الحكومية والإحصاءات المنشورة.<br>ومن حيث من ينتجها: بيانات ينتجها الإنسان، وبيانات تنتجها العمليات والأعمال، وبيانات تنتجها الآلات.", "simple": "أولية: تسأل عملاءك بنفسك عن رضاهم. ثانوية: تستخدم تقريرا منشورا من جهة رسمية عن سكان مدينتك.", "why": "أول سؤال في أي مشروع تحليل: من أين نحصل على البيانات؟ والمصدر يحدد دقتها وتكلفتها ومدى مناسبتها للسؤال.", "table": [["", "أولية", "ثانوية"], ["من جمعها", "أنت أو مؤسستك", "طرف آخر"], ["مناسبتها للسؤال", "عالية", "قد لا تناسبه تماما"], ["التكلفة والوقت", "أعلى", "أقل"], ["التحكم في الجودة", "أنت تتحكم", "تعتمد على من جمعها"]], "life": "أولية: تسأل أصدقاءك عن أفضل مطعم. ثانوية: تقرأ تقييمات المطعم المنشورة في تطبيق.", "biz": "بقالة الحي: بيانات الكاشير واستبيان للعملاء (أولية). إحصاءات منشورة من الهيئة العامة للإحصاء أو منصة البيانات المفتوحة (ثانوية). وحسب المنتج: الفواتير من الأعمال، والتعليقات من الإنسان، وحساس حرارة الثلاجة من الآلة.", "v": ["ما مصادر البيانات الضخمة؟ وكيف أننا جميعا أحد هذه المصادر · ثقافات عابرة", "x-5VqIXFMvc"], "alt": ["جمع البيانات الأولية والثانوية", "QYD5V8NmfNM"], "ex": "للسؤال \"لماذا قلت مبيعات البقالة في الصيف؟\" اكتب مصدرين أوليين ومصدرين ثانويين يمكن استخدامها.", "err": ["الاعتقاد أن البيانات الثانوية أقل قيمة دائما. هي مفيدة للمقارنة والسياق بشرط التأكد من مصدرها.", "استخدام بيانات ثانوية دون التأكد من تاريخها وطريقة جمعها وتعريفاتها.", "الاعتقاد أن البيانات المنشورة على الإنترنت مجانية الاستخدام دائما. لا بد من التأكد من شروط استخدامها."], "qs": [["استبيان أعدته شركة لعملائها عن منتج جديد يعد بيانات: (أ) أولية (ب) ثانوية", "(أ) أولية."], ["اذكر عيبا واحدا للبيانات الثانوية.", "مثال: جمعت لغرض آخر فقد لا تناسب سؤالك، أو لا تتحكم في جودتها."]], "src": [["The Open University: Primary vs. secondary data", "https://www.open.edu/openlearn/money-business/using-data-aid-organisational-change/content-section-4.1"]], "rel": "سابق: 1.1 و 1.4. لاحق: الوحدة 05 مصادر البيانات، والوحدة 09 أخلاقيات البيانات وخصوصيتها."}, {"id": "l6", "n": "1.6", "t": "كيف تتحول البيانات إلى قيمة؟", "en": "From Data to Decision", "def": "تتحقق قيمة البيانات عندما تمر بمراحل: الجمع، ثم التخزين، ثم التجهيز والتنظيف، ثم التحليل، ثم العرض والتفسير، ثم استخدام النتائج في قرار أو إجراء يحقق أثرا. البيانات وحدها لا قيمة لها حتى تتحول إلى شكل مفيد وتستخدم.", "simple": "البيانات مثل الذهب الخام في الجبل، لا قيمة له حتى نستخرجه وننظفه ونصنعه. والبيانات كذلك، قيمتها في القرار الذي يخرج منها.", "why": "يعطيك الصورة الكاملة لعمل محلل البيانات، ويربط كل وحدات الموسوعة القادمة ببعضها.", "table": [["المرحلة", "ماذا يحدث", "مثال بقالة الحي"], ["1. السؤال", "تحديد ما نريد معرفته", "لماذا زادت خسائر المنتجات المنتهية؟"], ["2. الجمع", "الحصول على البيانات المناسبة", "فواتير البيع وسجل المنتجات المنتهية"], ["3. التجهيز", "تنظيف البيانات وتنظيمها", "تصحيح أسماء المنتجات المكررة"], ["4. التحليل", "اكتشاف الأنماط", "الألبان تنتهي أكثر يوم الأحد"], ["5. العرض", "إيصال النتيجة بوضوح", "رسم بياني بسيط للمالك"], ["6. القرار", "تحويل النتيجة إلى إجراء", "تقليل طلب الألبان يوم الخميس"], ["7. القياس", "التأكد من الأثر", "متابعة الخسائر الشهر القادم"]], "life": "تطبيق المصروفات في جوالك: يجمع عملياتك ← يصنفها ← يعرض أنك صرفت على المطاعم أكثر من المعتاد ← تقرر تقليل الطلبات الخارجية.", "biz": "الجدول أعلاه: من سطور فواتير في بقالة الحي إلى قرار يقلل الخسائر.", "v": ["مراحل وأدوات تحليل البيانات مع مثال مبسط", "_21MVQe9xZQ"], "alt": ["تحليل البيانات الضخمة: تحويل البيانات إلى قرارات ذكية", "FVdXUHii5WE"], "ex": "اختر سؤالا من عملك أو حياتك، وطبق عليه المراحل السبع من السؤال حتى القرار وطريقة قياسه.", "err": ["البدء بجمع البيانات قبل تحديد السؤال.", "الاعتقاد أن المهمة تنتهي عند الرسم البياني. القيمة تتحقق عند القرار والإجراء.", "إهمال مرحلة القياس، فلا نعرف هل نجح القرار."], "qs": [["رتب المراحل: التحليل، السؤال، القرار، الجمع، التجهيز", "السؤال، الجمع، التجهيز، التحليل، القرار."], ["متى تتحقق قيمة البيانات فعليا؟", "عند استخدام نتائجها في قرار أو إجراء يحقق أثرا."]], "src": [["Google Data Analytics Professional Certificate", "https://www.coursera.org/professional-certificates/google-data-analytics"]], "rel": "سابق: 1.3 و 1.5. لاحق: الوحدة 05 جودة البيانات، والوحدة 06 تحديد المشكلة، والوحدة 09 عرض النتائج."}, {"id": "l7", "n": "1.7", "t": "أهمية البيانات في العصر الرقمي", "en": "Data-Driven Decision Making", "def": "اتخاذ القرار المبني على البيانات هو الاعتماد على الأدلة المستخرجة من تحليل البيانات في اتخاذ القرارات، بدلا من الاعتماد على الحدس وحده. وتزداد أهمية البيانات اليوم لأن معظم الأنشطة أصبحت تتم عبر أنظمة وتطبيقات تسجل البيانات تلقائيا.", "simple": "في السابق كان صاحب المحل يقرر حسب إحساسه. اليوم يستطيع أن يرى بالأرقام ما يباع وما لا يباع ومتى. وكل ضغطة في جوالك تسجل بيانات.", "why": "يجيب عن سؤال: لماذا أتعلم تحليل البيانات أصلا؟", "how": "<ul><li><b>فهم الواقع:</b> ما يحدث فعلا بدل التوقع.</li><li><b>تحسين القرارات:</b> الاختيار بناء على دليل.</li><li><b>اكتشاف الفرص والمشكلات</b> مبكرا قبل أن تكبر.</li><li><b>قياس الأثر:</b> معرفة هل نجح الإجراء.</li></ul>", "life": "تطبيقات الفيديو والموسيقى تقترح عليك محتوى بناء على ما شاهدته أو سمعته سابقا.", "biz": "بقالة الحي قبل البيانات: تطلب الكمية نفسها كل أسبوع. بعد البيانات: تطلب حسب المبيعات الفعلية والموسم، فتقل المنتجات المنتهية والنواقص.", "v": ["جزء من النص مفقود 2: البيانات كمورد تتسابق عليه الشركات", "001Oqbrbvkk"], "ex": "اذكر قرارا اتخذته مؤخرا بالحدس. ما البيانات التي كانت ستساعدك على قرار أفضل؟", "err": ["الاعتقاد أن البيانات تلغي دور الخبرة. الأفضل الجمع بينهما.", "الاعتقاد أن البيانات صحيحة دائما. قد تكون ناقصة أو متحيزة، وهذا يأتي في الوحدة 06.", "ترديد \"البيانات هي النفط الجديد\" دون فهم معناها: البيانات مثل النفط الخام، تحتاج معالجة حتى تصبح لها قيمة."], "qs": [["ما المقصود باتخاذ القرار المبني على البيانات؟", "الاعتماد على أدلة من تحليل البيانات بدلا من الحدس وحده."], ["اذكر مجالين تساعد فيهما البيانات المؤسسات.", "مثال: تحسين القرارات، وقياس أثر الإجراءات."]], "src": [["Google Data Analytics Professional Certificate (Foundations: Data, Data, Everywhere)", "https://www.coursera.org/professional-certificates/google-data-analytics"]], "rel": "سابق: 1.6. لاحق: الوحدة 02 لماذا نحلل البيانات، والوحدة 07 اتخاذ القرار المبني على البيانات."}, {"id": "l8", "n": "1.8", "t": "أمثلة على استخدام البيانات في الحياة اليومية", "en": "Everyday Applications of Data", "def": "استخدامات عملية تعتمد فيها الخدمات والمنتجات والمؤسسات على جمع البيانات وتحليلها لتقديم خدمة أفضل أو قرار أدق، وغالبا يستفيد منها الفرد دون أن ينتبه للبيانات خلفها.", "simple": "تستخدم نتائج تحليل البيانات كل يوم دون أن تشعر: عندما يخبرك التطبيق أن طلبك سيصل بعد 20 دقيقة، أو عندما يصلك تنبيه من البنك على عملية غريبة.", "why": "الأمثلة القريبة من حياتك تثبت المفاهيم السابقة كلها، وتجعلك ترى البيانات حولك في كل مكان.", "how": "<p>في كل مثال اسأل ثلاثة أسئلة: ما البيانات التي جمعت؟ ما التحليل الذي تم عليها؟ ما القرار أو الخدمة الناتجة؟</p>", "table": [["المجال", "البيانات", "النتيجة"], ["تطبيقات الخرائط", "مواقع وسرعات المستخدمين", "تقدير الزحام ووقت الوصول"], ["البنوك", "أنماط العمليات المعتادة", "التنبيه على عملية مشبوهة"], ["تطبيقات التوصيل", "الطلبات والمسافة وعدد المناديب", "تقدير وقت التوصيل"], ["التسوق الإلكتروني", "ما شاهدته واشتريته", "اقتراح منتجات"], ["الصحة", "قراءات الساعة الذكية", "تنبيهات النشاط والنوم"], ["الطقس", "قراءات محطات الرصد", "توقعات الطقس"]], "life": "كل صف في الجدول أعلاه موقف تمر به في يومك.", "biz": "بقالة الحي تجمع كل ما تعلمته في الوحدة: بيانات الكاشير (1.1) ← معلومات عن الأكثر مبيعا (1.2) ← معرفة بالمواسم (1.3) ← من بيانات مهيكلة وغير مهيكلة (1.4) ← ومن مصادر أولية وثانوية (1.5) ← تتحول إلى قرار طلب أفضل (1.6) ← يقلل الخسائر (1.7).", "v": ["تحليل البيانات: ماذا، لماذا، كيف؟ محاضرة تعريفية", "23t5T6RHeQ8"], "ex": "تابع يومك من الصباح إلى الليل، واكتب 5 مواقف استفدت فيها من تحليل البيانات: ما البيانات؟ وما النتيجة؟", "err": ["الاعتقاد أن تحليل البيانات للشركات الكبيرة فقط. المحل الصغير يستفيد منه أيضا.", "إهمال جانب الخصوصية: استخدام البيانات الشخصية له ضوابط، وهذا يأتي في الوحدة 09."], "qs": [["في تطبيق الخرائط: ما البيانات المستخدمة، وما النتيجة؟", "البيانات: مواقع وسرعات المستخدمين. النتيجة: تقدير الزحام ووقت الوصول."], ["اذكر مثالا من يومك استفدت فيه من تحليل البيانات.", "إجابة مفتوحة، مثل اقتراح فيديو أو تقدير وقت توصيل."]], "src": [["IBM: What is Data?", "https://www.ibm.com/think/topics/data"]], "rel": "سابق: جميع دروس الوحدة 01. لاحق: الوحدة 02 استخدامات تحليل البيانات في القطاعات المختلفة."}], "quiz": {"mcq": [["أي مما يلي يعد معلومة؟", ["4500", "مبيعات يناير 4500 ريال", "نقترح زيادة المخزون"], 1], ["أي مستوى في هرم DIKW يجيب عن سؤال \"ماذا ينبغي أن نفعل؟\"", ["المعلومات", "المعرفة", "الحكمة"], 2], ["صور فواتير الشراء المحفوظة في الجوال تعد بيانات:", ["مهيكلة", "شبه مهيكلة", "غير مهيكلة"], 2], ["ملف JSON يعد بيانات:", ["مهيكلة", "شبه مهيكلة", "غير مهيكلة"], 1], ["تقرير منشور من جهة حكومية تستخدمه شركة في دراستها يعد بيانات:", ["أولية", "ثانوية"], 1], ["ما أول مرحلة في تحويل البيانات إلى قيمة؟", ["جمع البيانات", "تحديد السؤال", "رسم التقرير"], 1], ["متى تتحقق قيمة البيانات فعليا؟", ["عند تخزينها", "عند رسمها", "عند استخدام نتائجها في قرار أو إجراء"], 2], ["أي عبارة صحيحة؟", ["البيانات أرقام فقط", "البيانات تشمل النصوص والصور والأصوات", "البيانات صحيحة دائما"], 1]], "open": ["اشرح الفرق بين المعلومة والمعرفة بمثال من عملك.", "لماذا قد يكون الاعتماد على البيانات الثانوية وحدها خطرا؟"], "case": {"title": "حالة عملية: مطعم انخفضت طلباته", "text": "لدى المالك: سجل الطلبات اليومية من الكاشير، وتقييمات مكتوبة من العملاء في تطبيق التوصيل، وتقرير منشور عن مطاعم المنطقة.", "tasks": ["صنف كل مصدر: أولي أو ثانوي؟ مهيكل أو شبه مهيكل أو غير مهيكل؟", "اكتب مثالا لبيانات، ومعلومة، ومعرفة، وحكمة في هذه الحالة.", "اكتب السؤال التحليلي الذي يبدأ به المالك."], "answer": "1. سجل الطلبات: أولي ومهيكل. التقييمات: أولية وغير مهيكلة. التقرير: ثانوي.<br>2. بيانات: أعداد الطلبات اليومية. معلومة: الطلبات انخفضت هذا الشهر عن الشهر الماضي. معرفة: الانخفاض بدأ بعد تغيير وقت التوصيل، والتقييمات تشتكي من التأخير. حكمة: إعادة وقت التوصيل ومتابعة الطلبات أسبوعين.<br>3. لماذا انخفضت الطلبات هذا الشهر، ومنذ متى؟"}}};
+const T=D.ui, L=D.lessons, Q=D.quiz;
+const $=s=>document.querySelector(s), view=$('#view');
+const K='dae-u01-'+document.documentElement.lang;
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify([...done]))}catch(e){}};
+$('#brand').textContent=T.brand;$('#brandsub').textContent=T.brandsub;$('#homeBtn').innerHTML='⌂ <span class="hb-t">'+T.home+'</span>';$('#homeBtn').setAttribute('aria-label',T.home);$('#note').textContent=T.note;
+const ICON={def:'📘',simple:'💡',why:'🎯',how:'⚙️',life:'🏠',biz:'🏪',ex:'✍️',err:'⚠️',qs:'❓',src:'📚',rel:'🔗'};
+const AR=document.documentElement.lang==='ar';
+const TABS=AR?['الشرح','الأمثلة','التمرين','اختبر نفسك','المصادر']:['Explanation','Examples','Practice','Check yourself','Sources'];
+const MARK=AR?'أنهيت الدرس ✓':'Lesson complete ✓', DONE=AR?'تم حفظ تقدمك':'Progress saved', KEYS=AR?'تلميح: استخدم أسهم لوحة المفاتيح للتنقل بين الدروس':'Tip: use the arrow keys to move between lessons', OPEN=AR?'فتح على YouTube':'Open on YouTube';
+const tbl=t=>`<table><thead><tr>${t[0].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r=>`<tr>${r.map((c,i)=>`<td data-l="${t[0][i]}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const card=(k,b,c='')=>`<section class="card ${c}"><h3><i>${ICON[k]}</i>${T[k]}</h3>${b}</section>`;
+const yt=id=>`https://www.youtube.com/embed/${id}?rel=0&playsinline=1&iv_load_policy=3&enablejsapi=1&hl=en`;
+const fitSteps=()=>{$('#steps').style.top=$('.top').offsetHeight+'px'};addEventListener('resize',fitSteps);
+function prog(){const n=done.size,t=L.length;$('#progTxt').textContent=`${n}/${t}`;$('#progBar').style.width=(n/t*100)+'%'}
+function steps(cur){
+ $('#steps').style.display=cur==='home'?'none':'flex';
+ $('#steps').innerHTML=L.map(l=>`<button data-go="${l.id}" class="${done.has(l.id)?'done':''}" ${l.id===cur?'aria-current="step"':''}><b>${l.n}</b>${l.t}</button>`).join('')+`<button data-go="quiz" ${cur==='quiz'?'aria-current="step"':''}><b>✓</b>${T.quizTitle}</button>`;
+ const a=$('#steps [aria-current]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
+}
+const hero=`<svg viewBox="0 0 500 400" role="img" aria-label="${T.picAlt}">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2f50"/><stop offset="1" stop-color="#0D1726"/></linearGradient></defs>
+<rect width="500" height="400" fill="url(#g)"/>
+${Array.from({length:42},(_,i)=>`<circle class="dot" style="animation-delay:${(i%7)*.4}s" cx="${(i*53)%480+10}" cy="${(i*37)%180+16}" r="${2+(i%3)}" fill="#F2C811" opacity="${.2+(i%5)*.12}"/>`).join('')}
+<g transform="translate(250 305)">
+<g class="lv"><polygon points="-170,0 170,0 128,-52 -128,-52" fill="#20375c"/><text y="-20" text-anchor="middle" fill="#eef1f6" font-size="19" font-weight="800" font-family="Tajawal,IBM Plex Sans">${T.lv[0]}</text></g>
+<g class="lv"><polygon points="-122,-58 122,-58 84,-110 -84,-110" fill="#2e4a75"/><text y="-78" text-anchor="middle" fill="#eef1f6" font-size="18" font-weight="800" font-family="Tajawal,IBM Plex Sans">${T.lv[1]}</text></g>
+<g class="lv"><polygon points="-78,-116 78,-116 42,-168 -42,-168" fill="#f5d54a"/><text y="-136" text-anchor="middle" fill="#0D1726" font-size="16" font-weight="800" font-family="Tajawal,IBM Plex Sans">${T.lv[2]}</text></g>
+<g class="lv"><polygon points="-36,-174 36,-174 0,-226" fill="#F2C811"/><text y="-186" text-anchor="middle" fill="#0D1726" font-size="12" font-weight="800" font-family="Tajawal,IBM Plex Sans">${T.lv[3]}</text></g>
+</g></svg><span class="hint">👆 ${T.picHint}</span>`;
+function home(){
+ const next=L.find(l=>!done.has(l.id))||L[0];
+ return `<div class="hero"><div><span class="eyebrow">${T.unitTag}</span><h1>${T.h1}</h1>${T.intro.map(p=>`<p>${p}</p>`).join('')}
+ <div class="cta"><button class="btn pri" data-go="${next.id}">${done.size?(AR?'تابع من الدرس '+next.n:'Continue with lesson '+next.n):T.start}</button><button class="btn" id="outBtn">${AR?'مخرجات الوحدة':'Unit outcomes'}</button></div></div>
+ <button class="pic" id="pic" aria-expanded="false" aria-controls="out">${hero}</button></div>
+ <div class="outcomes" id="out"><div><div class="in"><h3>${T.outTitle}</h3><ul>${T.outcomes.map(o=>`<li>${o}</li>`).join('')}</ul></div></div></div>
+ <div class="sec-title"><h2>${T.lessonsTitle}</h2><span>${T.lessonsSub}</span></div>
+ <ol class="path">${L.map((l,i)=>`<li class="${done.has(l.id)?'done':''}" style="animation-delay:${i*60}ms"><button data-go="${l.id}"><span class="n">${l.n}</span><span><span class="t">${l.t}</span><span class="s">${l.en}</span></span><span class="go">${done.has(l.id)?'✓':T.arrow}</span></button></li>`).join('')}
+ <li class="quiz" style="animation-delay:${L.length*60}ms"><button data-go="quiz"><span class="n">✓</span><span><span class="t">${T.quizTitle}</span><span class="s">${T.quizSub}</span></span><span class="go">${T.arrow}</span></button></li></ol>
+ <p class="kbd">${KEYS}</p>`;
+}
+function panes(l){
+ return [
+ `<div class="grid">${card('def',`<p>${l.def}</p>${l.tpos==='def'?tbl(l.table):''}`,'full')}${card('why',`<p>${l.why}</p>`,'full')}${(l.how||(l.table&&l.tpos!=='def'))?card('how',(l.how||'')+(l.table&&l.tpos!=='def'?tbl(l.table):''),'full'):''}</div>`,
+ `<div class="grid">${card('life',`<p>${l.life}</p>`)}${card('biz',`<p>${l.biz}</p>`)}</div>`,
+ `<div class="grid">${card('ex',`<p>${l.ex}</p>`,'full')}${card('err',`<ul>${l.err.map(e=>`<li>${e}</li>`).join('')}</ul>`,'warn full')}</div>`,
+ `<div class="grid">${card('qs',l.qs.map(q=>`<details><summary>${q[0]}</summary><p class="ans">${q[1]}</p></details>`).join(''),'full')}</div>`,
+ `<div class="grid">${card('src',`<ul class="src">${l.src.map(s=>`<li>${s[1]?`<a href="${s[1]}" target="_blank" rel="noopener noreferrer">${s[0]}</a>`:s[0]}</li>`).join('')}</ul>`)}${card('rel',`<p>${l.rel}</p>`)}</div>`];
+}
+function lesson(l){
+ const i=L.indexOf(l),p=L[i-1],n=L[i+1];
+ const vids=[l.v].concat(l.alt?[l.alt]:[]);
+ return `<div class="lhead"><span class="n">${l.n}</span><h2>${l.t}</h2></div><p class="en">${l.en}</p>
+ <div class="video"><iframe id="yt" src="${yt(l.v[1])}" title="${l.v[0]}" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><span class="sh-top"></span><span class="sh-logo"></span><div class="endov" id="endov"><p>${AR?'انتهى الفيديو':'Video finished'}</p><div><button class="btn" id="replay">${AR?'↻ إعادة التشغيل':'↻ Replay'}</button><button class="btn pri" data-go="${n?n.id:'quiz'}">${n?T.next:T.quizTitle}</button></div></div></div>
+ <div class="vcap"><span>🎬 ${l.v[0]}</span></div>
+ ${vids.length>1?`<div class="alts">${vids.map((v,k)=>`<button data-vid="${v[1]}" aria-pressed="${k===0}">${k===0?T.mainVid:T.altVid}</button>`).join('')}</div>`:''}
+ <div class="tabs" role="tablist">${TABS.map((t,k)=>`<button role="tab" data-tab="${k}" aria-selected="${k===0}">${t}</button>`).join('')}</div>
+ <div id="pane" class="panel">${panes(l)[0]}</div>
+ <div class="pager"><button class="btn" data-go="${p?p.id:'home'}">${p?T.prev:T.home}</button>
+ <button class="btn ${done.has(l.id)?'ok':'pri'}" data-done="${l.id}" data-next="${n?n.id:'quiz'}">${done.has(l.id)?(n?T.next:T.quizTitle):MARK}</button></div>`;
+}
+function quiz(){
+ return `<div class="lhead"><span class="n">✓</span><h2>${T.quizTitle}</h2></div><p class="en">${T.quizIntro}</p>
+ ${Q.mcq.map((q,k)=>`<div class="q" data-k="${k}"><p>${k+1}. ${q[0]}</p><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div></div>`).join('')}
+ <p class="score" id="score" aria-live="polite"></p>
+ <section class="card"><h3><i>💬</i>${T.open}</h3><ol>${Q.open.map(o=>`<li>${o}</li>`).join('')}</ol></section>
+ <section class="card" style="margin-top:14px"><h3><i>🧩</i>${Q.case.title}</h3><p>${Q.case.text}</p><ol>${Q.case.tasks.map(o=>`<li>${o}</li>`).join('')}</ol>
+ <details><summary>${T.model}</summary><p class="ans">${Q.case.answer}</p></details></section>
+ <div class="pager"><button class="btn" data-go="l8">${T.prev}</button><button class="btn pri" data-retry>${T.retry}</button></div>`;
+}
+let ans={},cur='home',curL=null;
+function show(id){
+ cur=id;ans={};curL=L.find(x=>x.id===id)||null;
+ view.classList.remove('enter');void view.offsetWidth;view.classList.add('enter');
+ view.innerHTML=curL?lesson(curL):id==='quiz'?quiz():home();
+ steps(id);prog();fitSteps();hookYT();
+ try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
+}
+
+function hookYT(){const f=$('#yt');if(!f)return;const ping=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*')}catch(e){}};f.addEventListener('load',()=>{ping();setTimeout(ping,800)})}
+const ytCmd=(fn,args=[])=>{const f=$('#yt');if(f)try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args}),'*')}catch(e){}};
+addEventListener('message',e=>{if(!/youtube\.com$/.test(new URL(e.origin).hostname))return;let d;try{d=JSON.parse(e.data)}catch(x){return}
+ const st=d.event==='onStateChange'?d.info:(d.event==='infoDelivery'&&d.info?d.info.playerState:undefined);
+ const o=$('#endov');if(!o||st===undefined)return;if(st===0)o.classList.add('on');else if(st===1)o.classList.remove('on')});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+function toggleOut(){const o=$('#out'),open=o.classList.toggle('open');$('#pic').setAttribute('aria-expanded',open)}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}
+ if(e.target.closest('#homeBtn')){show('home');return}
+ if(e.target.closest('#pic')||e.target.closest('#outBtn')){toggleOut();return}
+ const tb=e.target.closest('[data-tab]');if(tb&&curL){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b===tb));const p=$('#pane');p.classList.remove('panel');void p.offsetWidth;p.classList.add('panel');p.innerHTML=panes(curL)[+tb.dataset.tab];return}
+ const d=e.target.closest('[data-done]');if(d){if(!done.has(d.dataset.done)){done.add(d.dataset.done);save();toast(DONE)}show(d.dataset.next);return}
+ const v=e.target.closest('[data-vid]');if(v){$('#yt').src=yt(v.dataset.vid);$('#endov').classList.remove('on');document.querySelectorAll('[data-vid]').forEach(b=>b.setAttribute('aria-pressed',b===v));return}
+ if(e.target.closest('#replay')){$('#endov').classList.remove('on');ytCmd('seekTo',[0,true]);ytCmd('playVideo');return}
+ if(e.target.closest('[data-retry]')){show('quiz');return}
+ const b=e.target.closest('.opts button');
+ if(b){const q=b.closest('.q'),k=+q.dataset.k;if(k in ans)return;ans[k]=+b.dataset.j;const c=Q.mcq[k][2];
+  q.querySelectorAll('button').forEach((x,j)=>{if(j===c)x.classList.add('ok');else if(j===ans[k])x.classList.add('no');x.disabled=true});
+  if(Object.keys(ans).length===Q.mcq.length){const s=Object.entries(ans).filter(([k,v])=>Q.mcq[k][2]===v).length,p=Math.round(s/Q.mcq.length*100);
+   $('#score').textContent=T.scoreFn.replace('{s}',s).replace('{n}',Q.mcq.length).replace('{p}',p)+' · '+(p>=80?T.pass:T.fail)}}
+});
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&['c','x','a','s','u','p'].includes(e.key.toLowerCase())){e.preventDefault();return}
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ const ids=L.map(l=>l.id).concat('quiz'),i=ids.indexOf(cur);
+ const fwd=(e.key==='ArrowLeft')===AR;
+ const ni=cur==='home'?0:i+(fwd?1:-1);
+ if(ni>=0&&ni<ids.length)show(ids[ni]);else if(ni<0)show('home');
+});
+['copy','cut','contextmenu','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+show('home');
+}
+</script>
+</body>
+</html>
